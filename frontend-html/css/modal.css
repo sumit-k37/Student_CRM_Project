@@ -1,0 +1,204 @@
+/* Modal Styles */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 1.3rem;
+}
+
+.close {
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close:hover {
+    color: #333;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.modal-body form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-body input,
+.modal-body select,
+.modal-body textarea {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.modal-body input:focus,
+.modal-body select:focus,
+.modal-body textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102, 126, 234, 0.2);
+}
+
+.modal-body textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.modal-body code {
+    display: block;
+    background: #f5f5f5;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* ===== Admin Panel Modal Forms ===== */
+#user-modal .modal-content,
+#list-modal .modal-content {
+    max-width: 560px;
+}
+
+#lead-modal .modal-content {
+    max-width: 780px;
+}
+
+#import-modal .modal-content {
+    max-width: 720px;
+}
+
+#user-modal form,
+#list-modal form,
+#lead-modal form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 20px;
+}
+
+#user-modal form input,
+#user-modal form select,
+#list-modal form input,
+#list-modal form select,
+#list-modal form textarea,
+#lead-modal form input,
+#lead-modal form select,
+#lead-modal form textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: #333;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#user-modal form input:focus,
+#user-modal form select:focus,
+#list-modal form input:focus,
+#list-modal form select:focus,
+#list-modal form textarea:focus,
+#lead-modal form input:focus,
+#lead-modal form select:focus,
+#lead-modal form textarea:focus {
+    outline: none;
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+#user-course-group {
+    grid-column: 1 / -1;
+}
+
+#user-modal form > button,
+#list-modal form > button,
+#lead-modal form > button {
+    grid-column: 1 / -1;
+    justify-self: end;
+    min-width: 140px;
+}
+
+#list-modal form > textarea {
+    grid-column: 1 / -1;
+    resize: vertical;
+    min-height: 90px;
+}
+
+/* Import modal polish */
+#import-modal .modal-body textarea {
+    width: 100%;
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+#import-modal .modal-body .btn-primary {
+    margin-top: 15px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .modal-content {
+        width: 95%;
+        max-height: 95vh;
+    }
+
+    .modal-header {
+        padding: 15px;
+    }
+
+    .modal-body {
+        padding: 15px;
+    }
+
+    #user-modal form,
+    #list-modal form,
+    #lead-modal form {
+        grid-template-columns: 1fr;
+    }
+}

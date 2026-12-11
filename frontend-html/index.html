@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student CRM - Admin Dashboard</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Form -->
+        <div id="login-container" class="login-container">
+            <div class="login-box">
+                <!-- Role Selection -->
+                <div id="role-selection" class="role-selection">
+                    <h1>Student CRM System</h1>
+                    <p class="subtitle">Choose your login type</p>
+                    <div class="role-buttons">
+                        <button id="admin-login-btn" class="role-btn admin-btn">
+                            <div class="role-icon">👨‍💼</div>
+                            <div class="role-title">Admin Login</div>
+                            <div class="role-desc">Full system access</div>
+                        </button>
+                        <button id="counselor-login-btn" class="role-btn counselor-btn">
+                            <div class="role-icon">👨‍🏫</div>
+                            <div class="role-title">Counselor Login</div>
+                            <div class="role-desc">Manage assigned leads</div>
+                        </button>
+                        <button id="trainer-login-btn" class="role-btn trainer-btn">
+                            <div class="role-icon">🎓</div>
+                            <div class="role-title">Trainer Login</div>
+                            <div class="role-desc">Manage students & attendance</div>
+                        </button>
+                        <button id="student-login-btn" class="role-btn student-btn">
+                            <div class="role-icon">👨‍🎓</div>
+                            <div class="role-title">Student Login</div>
+                            <div class="role-desc">View your progress</div>
+                        </button>
+                    </div>
+                    <div class="auth-toggle">
+                        <p>Don't have an account? <button id="show-register-btn" class="link-button">Register</button></p>
+                    </div>
+                </div>
+
+                <!-- Admin Login Form -->
+                <form id="admin-login-form" class="login-form" style="display: none;">
+                    <h1>Admin Login</h1>
+                    <p class="subtitle">Student CRM System</p>
+                    
+                    <div id="login-error" class="error-message" style="display: none;"></div>
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="admin-username" placeholder="Enter admin username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="admin-password" placeholder="Enter admin password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="admin-login-submit">Login as Admin</button>
+                    <button type="button" class="back-btn" id="back-to-role-selection">← Back</button>
+                </form>
+
+                <!-- Counselor Login Form -->
+                <form id="counselor-login-form" class="login-form" style="display: none;">
+                    <h1>Counselor Login</h1>
+                    <p class="subtitle">Student CRM System</p>
+                    
+                    <div id="counselor-login-error" class="error-message" style="display: none;"></div>
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="counselor-username" placeholder="Enter counselor username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="counselor-password" placeholder="Enter counselor password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="counselor-login-submit">Login as Counselor</button>
+                    <button type="button" class="back-btn" id="back-to-role-selection-2">← Back</button>
+                </form>
+
+                <!-- Trainer Login Form -->
+                <form id="trainer-login-form" class="login-form" style="display: none;">
+                    <h1>Trainer Login</h1>
+                    <p class="subtitle">Student CRM System</p>
+                    
+                    <div id="trainer-login-error" class="error-message" style="display: none;"></div>
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="trainer-username" placeholder="Enter trainer username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="trainer-password" placeholder="Enter trainer password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="trainer-login-submit">Login as Trainer</button>
+                    <button type="button" class="back-btn" id="back-to-role-selection-3">← Back</button>
+                </form>
+
+                <!-- Student Login Form -->
+                <form id="student-login-form" class="login-form" style="display: none;">
+                    <h1>Student Login</h1>
+                    <p class="subtitle">Student CRM System</p>
+                    
+                    <div id="student-login-error" class="error-message" style="display: none;"></div>
+
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="student-username" placeholder="Enter your username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="student-password" placeholder="Enter your password" required>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="student-login-submit">Login as Student</button>
+                    <button type="button" class="back-btn" id="back-to-role-selection-4">← Back</button>
+                </form>
+
+                <form id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="register-name" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="register-email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone</label>
+                        <input type="tel" id="register-phone" placeholder="Enter your phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="register-username" placeholder="Choose a username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="register-password" placeholder="Choose a password" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Register As</label>
+                        <select id="register-role" required>
+                            <option value="">Select Role</option>
+                            <option value="admin">Admin</option>
+                            <option value="counselor">Counselor</option>
+                            <option value="trainer">Trainer</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="register-course-group" style="display: none;">
+                        <label>Course</label>
+                        <input type="text" id="register-course" placeholder="Enter your course">
+                    </div>
+                    <button type="submit" class="login-btn" id="register-btn">Register</button>
+                    <div class="auth-toggle">
+                        <p>Already registered? <button id="show-login-btn" class="link-button">Login</button></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard" class="dashboard" style="display: none;">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <h1>Student CRM</h1>
+                </div>
+                <div class="navbar-user">
+                    <span id="admin-user-name">Welcome, Admin</span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="dashboard-content">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <ul class="menu">
+                        <li><button class="menu-btn active" data-tab="overview">📊 Overview</button></li>
+                        <li><button class="menu-btn" data-tab="users">👥 User Management</button></li>
+                        <li><button class="menu-btn" data-tab="lists">📋 Manage Lists</button></li>
+                        <li><button class="menu-btn" data-tab="leads">📞 Leads Management</button></li>
+                        <li><button class="menu-btn" data-tab="reports">📈 Reports</button></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <!-- Overview Tab -->
+                    <div id="overview-tab" class="tab-content active">
+                        <h2>Dashboard Overview</h2>
+                        <div class="stats-grid" id="stats-grid">
+                            <!-- Stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Users Tab -->
+                    <div id="users-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>User Management</h2>
+                            <button id="add-user-btn" class="btn-primary">+ Add New User</button>
+                        </div>
+
+                        <table class="data-table" id="users-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Role</th>
+                                    <th>Status</th>
+                                    <th>Assigned Leads</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="users-tbody">
+                                <!-- Users will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Lists Tab -->
+                    <div id="lists-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Manage Lists</h2>
+                            <button id="add-list-btn" class="btn-primary">+ Create New List</button>
+                        </div>
+
+                        <table class="data-table" id="lists-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Source</th>
+                                    <th>Total Leads</th>
+                                    <th>Description</th>
+                                    <th>Created Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lists-tbody">
+                                <!-- Lists will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Leads Tab -->
+                    <div id="leads-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Leads Management</h2>
+                            <button id="add-lead-btn" class="btn-primary">+ Add New Lead</button>
+                            <button id="import-leads-btn" class="btn-secondary">📤 Import Leads</button>
+                        </div>
+
+                        <table class="data-table" id="leads-table">
+                            <thead>
+                                <tr>
+                                    <th>Student Name</th>
+                                    <th>Phone</th>
+                                    <th>Email</th>
+                                    <th>Course</th>
+                                    <th>Source</th>
+                                    <th>Stage</th>
+                                    <th>Status</th>
+                                    <th>Counselor</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-tbody">
+                                <!-- Leads will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Reports Tab -->
+                    <div id="reports-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Reports & Analytics</h2>
+                            <button id="refresh-reports-btn" class="btn-secondary">🔄 Refresh</button>
+                        </div>
+                        <div class="reports-container">
+                            <div class="report-section">
+                                <h3>Overview Statistics</h3>
+                                <div class="stats-grid" id="reports-stats-grid">
+                                    <!-- Stats will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="report-section">
+                                <h3>Counselor Performance</h3>
+                                <div class="performance-table" id="counselor-performance-table">
+                                    <!-- Performance data will be populated by JavaScript -->
+                                </div>
+                            </div>
+                            <div class="report-section">
+                                <h3>Admissions Report</h3>
+                                <div class="admissions-report" id="admissions-report">
+                                    <!-- Admissions data will be populated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="user-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="user-modal-title">Add New User</h3>
+                <span class="close" id="user-modal-close">&times;</span>
+            </div>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <input type="text" id="user-name" placeholder="Name" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <input type="tel" id="user-phone" placeholder="Phone" required>
+                <input type="text" id="user-username" placeholder="Username" required>
+                <input type="password" id="user-password" placeholder="Password" required>
+                <select id="user-role" required>
+                    <option value="">Select Role</option>
+                    <option value="admin">Admin</option>
+                    <option value="counselor">Counselor</option>
+                    <option value="trainer">Trainer</option>
+                    <option value="student">Student</option>
+                </select>
+                <div id="user-course-group" style="display: none;">
+                    <input type="text" id="user-course" placeholder="Course">
+                </div>
+                <select id="user-status">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+                <button type="submit" class="btn-primary">Save User</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="list-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="list-modal-title">Create New List</h3>
+                <span class="close" id="list-modal-close">&times;</span>
+            </div>
+            <form id="list-form">
+                <input type="hidden" id="list-id">
+                <input type="text" id="list-name" placeholder="List Name" required>
+                <select id="list-source" required>
+                    <option value="">Select Source</option>
+                    <option value="META">Meta</option>
+                    <option value="WEBSITE">Website</option>
+                    <option value="GOOGLE">Google</option>
+                    <option value="INSTAGRAM">Instagram</option>
+                </select>
+                <textarea id="list-description" placeholder="Description"></textarea>
+                <button type="submit" class="btn-primary">Save List</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="lead-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="lead-modal-title">Add New Lead</h3>
+                <span class="close" id="lead-modal-close">&times;</span>
+            </div>
+            <form id="lead-form">
+                <input type="hidden" id="lead-id">
+                <input type="text" id="lead-student-name" placeholder="Student Name" required>
+                <input type="tel" id="lead-phone" placeholder="Phone" required>
+                <input type="email" id="lead-email" placeholder="Email" required>
+                <input type="text" id="lead-college" placeholder="College Name">
+                <input type="text" id="lead-university" placeholder="University">
+                <input type="text" id="lead-qualification" placeholder="Qualification">
+                <input type="text" id="lead-location" placeholder="Location">
+                <input type="text" id="lead-course" placeholder="Course" required>
+                <select id="lead-source" required>
+                    <option value="">Select Source</option>
+                    <option value="META">Meta</option>
+                    <option value="WEBSITE">Website</option>
+                    <option value="GOOGLE">Google</option>
+                    <option value="INSTAGRAM">Instagram</option>
+                </select>
+                <select id="lead-stage">
+                    <option value="Open">Open</option>
+                    <option value="CNR">CNR</option>
+                    <option value="Call_Back">Call Back</option>
+                    <option value="Stage_2">Stage 2</option>
+                    <option value="Stage_2_5">Stage 2.5</option>
+                    <option value="Admission_done">Admission done</option>
+                </select>
+                <select id="lead-status">
+                    <option value="NEW_ENQUIRY">New Enquiry</option>
+                    <option value="CONTACTED">Contacted</option>
+                    <option value="INTERESTED">Interested</option>
+                    <option value="DEMO_SCHEDULED">Demo Scheduled</option>
+                    <option value="FOLLOW_UP">Follow-up</option>
+                    <option value="ADMISSION_CONFIRMED">Admission Confirmed</option>
+                    <option value="FEES_PAID">Fees Paid</option>
+                    <option value="STUDENT_ENROLLED">Student Enrolled</option>
+                    <option value="NOT_INTERESTED">Not Interested</option>
+                    <option value="LOST">Lost</option>
+                </select>
+                <button type="submit" class="btn-primary">Save Lead</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="import-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Import Leads</h3>
+                <span class="close" id="import-modal-close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Paste CSV data with headers. Example:</p>
+                <code>studentName,phone,email,course,source,stage</code>
+                <textarea id="csv-data" placeholder="Paste CSV data here..." rows="10"></textarea>
+                <button id="import-btn" class="btn-primary">Import Leads</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call Record Modal -->
+    <div id="call-record-modal" class="modal" style="display: none;">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="call-record-modal-title">Add Call Record</h5>
+                <button type="button" class="btn-close" id="call-record-modal-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="call-record-form">
+                    <div class="mb-3">
+                        <label for="call-record-lead" class="form-label">Lead *</label>
+                        <select class="form-select" id="call-record-lead" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="call-record-type" class="form-label">Call Type *</label>
+                        <select class="form-select" id="call-record-type" required>
+                            <option value="">Select Type</option>
+                            <option value="INBOUND">Inbound</option>
+                            <option value="OUTBOUND">Outbound</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="call-record-outcome" class="form-label">Call Outcome *</label>
+                        <select class="form-select" id="call-record-outcome" required>
+                            <option value="">Select Outcome</option>
+                            <option value="CONNECTED">Connected</option>
+                            <option value="NO_ANSWER">No Answer</option>
+                            <option value="BUSY">Busy</option>
+                            <option value="WRONG_NUMBER">Wrong Number</option>
+                            <option value="CALL_BACK_REQUESTED">Call Back Requested</option>
+                            <option value="CONVERTED">Converted</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="call-record-date" class="form-label">Call Date *</label>
+                        <input type="datetime-local" class="form-control" id="call-record-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="call-record-followup-date" class="form-label">Follow-up Date</label>
+                        <input type="datetime-local" class="form-control" id="call-record-followup-date">
+                    </div>
+                    <div class="mb-3">
+                        <label for="call-record-notes" class="form-label">Notes</label>
+                        <textarea class="form-control" id="call-record-notes" rows="3" placeholder="Enter call notes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save Call Record</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Follow-up Modal -->
+    <div id="follow-up-modal" class="modal" style="display: none;">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="follow-up-modal-title">Schedule Follow-up</h5>
+                <button type="button" class="btn-close" id="follow-up-modal-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="follow-up-form">
+                    <div class="mb-3">
+                        <label for="follow-up-lead" class="form-label">Lead *</label>
+                        <select class="form-select" id="follow-up-lead" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="follow-up-type" class="form-label">Follow-up Type *</label>
+                        <select class="form-select" id="follow-up-type" required>
+                            <option value="">Select Type</option>
+                            <option value="CALL_BACK">Call Back</option>
+                            <option value="EMAIL_FOLLOWUP">Email Follow-up</option>
+                            <option value="MEETING">Meeting</option>
+                            <option value="DOCUMENT_COLLECTION">Document Collection</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="follow-up-date" class="form-label">Scheduled Date *</label>
+                        <input type="datetime-local" class="form-control" id="follow-up-date" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="follow-up-notes" class="form-label">Notes</label>
+                        <textarea class="form-control" id="follow-up-notes" rows="3" placeholder="Enter follow-up notes..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Schedule Follow-up</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Admission Conversion Modal -->
+    <div id="admission-modal" class="modal" style="display: none;">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h5 class="modal-title" id="admission-modal-title">Convert to Admission</h5>
+                <button type="button" class="btn-close" id="admission-modal-close" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="admission-form">
+                    <div class="mb-3">
+                        <label for="admission-lead" class="form-label">Lead *</label>
+                        <select class="form-select" id="admission-lead" required></select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-student-name" class="form-label">Student Name</label>
+                        <input type="text" class="form-control" id="admission-student-name" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-course" class="form-label">Course *</label>
+                        <input type="text" class="form-control" id="admission-course" required placeholder="Enter course name">
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-fee" class="form-label">Total Fee *</label>
+                        <input type="number" class="form-control" id="admission-fee" required placeholder="Enter total fee" step="0.01">
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-payment-mode" class="form-label">Payment Mode *</label>
+                        <select class="form-select" id="admission-payment-mode" required>
+                            <option value="">Select Payment Mode</option>
+                            <option value="CASH">Cash</option>
+                            <option value="CARD">Card</option>
+                            <option value="UPI">UPI</option>
+                            <option value="BANK_TRANSFER">Bank Transfer</option>
+                            <option value="EMI">EMI</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="admission-remarks" class="form-label">Remarks</label>
+                        <textarea class="form-control" id="admission-remarks" rows="3" placeholder="Enter any remarks..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Convert to Admission</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+        <!-- Counselor Dashboard -->
+        <div id="counselor-dashboard" class="dashboard" style="display: none;">
+            <!-- Navbar -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <h1>Student CRM - Counselor</h1>
+                </div>
+                <div class="navbar-user">
+                    <span id="counselor-user-name">Welcome, Counselor</span>
+                    <button id="logout-btn" class="logout-btn">Logout</button>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <div class="dashboard-content">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <ul class="menu">
+                        <li><button class="menu-btn active" data-tab="counselor-overview">📊 Overview</button></li>
+                        <li><button class="menu-btn" data-tab="my-leads">📞 My Leads</button></li>
+                        <li><button class="menu-btn" data-tab="add-lead">➕ Add Lead</button></li>
+                        <li><button class="menu-btn" data-tab="call-records">📝 Call Records</button></li>
+                        <li><button class="menu-btn" data-tab="follow-ups">📅 Follow-ups</button></li>
+                        <li><button class="menu-btn" data-tab="performance">📈 Performance</button></li>
+                    </ul>
+                </aside>
+
+                <!-- Main Content Area -->
+                <main class="main-content">
+                    <!-- Counselor Overview Tab -->
+                    <div id="counselor-overview-tab" class="tab-content active">
+                        <h2>Counselor Dashboard</h2>
+                        <div class="stats-grid" id="counselor-stats-grid">
+                            <!-- Stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- My Leads Tab -->
+                    <div id="my-leads-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>My Assigned Leads</h2>
+                            <div class="tab-actions">
+                                <button id="refresh-leads-btn" class="btn btn-secondary">🔄 Refresh</button>
+                            </div>
+                        </div>
+                        <div class="leads-filters">
+                            <select id="status-filter">
+                                <option value="">All Status</option>
+                                <option value="NEW_ENQUIRY">New Enquiry</option>
+                                <option value="CONTACTED">Contacted</option>
+                                <option value="INTERESTED">Interested</option>
+                                <option value="DEMO_SCHEDULED">Demo Scheduled</option>
+                                <option value="FOLLOW_UP">Follow-up</option>
+                                <option value="ADMISSION_CONFIRMED">Admission Confirmed</option>
+                                <option value="FEES_PAID">Fees Paid</option>
+                                <option value="STUDENT_ENROLLED">Student Enrolled</option>
+                                <option value="NOT_INTERESTED">Not Interested</option>
+                                <option value="LOST">Lost</option>
+                            </select>
+                            <select id="stage-filter">
+                                <option value="">All Stages</option>
+                                <option value="Open">Open</option>
+                                <option value="CNR">CNR</option>
+                                <option value="Call_Back">Call Back</option>
+                                <option value="Stage_2">Stage 2</option>
+                                <option value="Stage_2_5">Stage 2.5</option>
+                                <option value="Admission_done">Admission Done</option>
+                            </select>
+                        </div>
+                        <div class="leads-table" id="my-leads-table">
+                            <!-- Leads will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Add Lead Tab -->
+                    <div id="add-lead-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Add New Lead</h2>
+                        </div>
+                        <form id="add-lead-form" class="form-container">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Student Name *</label>
+                                    <input type="text" id="counselor-lead-name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Phone *</label>
+                                    <input type="tel" id="counselor-lead-phone" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Email *</label>
+                                    <input type="email" id="counselor-lead-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Course</label>
+                                    <input type="text" id="counselor-lead-course">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>College Name</label>
+                                    <input type="text" id="counselor-lead-college">
+                                </div>
+                                <div class="form-group">
+                                    <label>University</label>
+                                    <input type="text" id="counselor-lead-university">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Qualification</label>
+                                    <input type="text" id="counselor-lead-qualification">
+                                </div>
+                                <div class="form-group">
+                                    <label>Location</label>
+                                    <input type="text" id="counselor-lead-location">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Source</label>
+                                    <select id="counselor-lead-source">
+                                        <option value="META">Meta</option>
+                                        <option value="WEBSITE">Website</option>
+                                        <option value="GOOGLE">Google</option>
+                                        <option value="INSTAGRAM">Instagram</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" id="add-lead-submit-btn" class="btn btn-primary">Add Lead</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Call Records Tab -->
+                    <div id="call-records-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Call Records</h2>
+                            <button id="add-call-record-btn" class="btn btn-primary">➕ Add Call Record</button>
+                        </div>
+                        <div class="call-records-table" id="call-records-table">
+                            <!-- Call records will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Follow-ups Tab -->
+                    <div id="follow-ups-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Scheduled Follow-ups</h2>
+                            <button id="add-follow-up-btn" class="btn btn-primary">➕ Schedule Follow-up</button>
+                        </div>
+                        <div class="follow-ups-calendar" id="follow-ups-calendar">
+                            <!-- Follow-ups will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Performance Tab -->
+                    <div id="performance-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>My Performance Report</h2>
+                        </div>
+                        <div class="performance-stats" id="performance-stats">
+                            <!-- Performance stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Trainer Dashboard -->
+        <div id="trainer-dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Trainer Dashboard</h1>
+                <div class="header-actions">
+                    <span id="trainer-user-name" class="welcome-message"></span>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <button class="menu-btn active" data-tab="trainer-overview">📊 Overview</button>
+                        <button class="menu-btn" data-tab="trainer-students">👨‍🎓 My Students</button>
+                        <button class="menu-btn" data-tab="trainer-attendance">📅 Attendance</button>
+                    </nav>
+                </aside>
+                <main class="main-content">
+                    <!-- Overview Tab -->
+                    <div id="trainer-overview-tab" class="tab-content active">
+                        <div class="tab-header">
+                            <h2>Overview</h2>
+                        </div>
+                        <div class="stats-grid" id="trainer-stats-grid">
+                            <!-- Stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- My Students Tab -->
+                    <div id="trainer-students-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>My Students</h2>
+                        </div>
+                        <div class="students-table" id="trainer-students-table">
+                            <!-- Students will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div id="trainer-attendance-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>Attendance Tracking</h2>
+                        </div>
+                        <div class="attendance-table" id="trainer-attendance-table">
+                            <!-- Attendance will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="student-dashboard" class="dashboard" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Student Dashboard</h1>
+                <div class="header-actions">
+                    <span id="student-user-name" class="welcome-message"></span>
+                    <button id="logout-btn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+            <div class="dashboard-content">
+                <aside class="sidebar">
+                    <nav class="sidebar-nav">
+                        <button class="menu-btn active" data-tab="student-overview">📊 Overview</button>
+                        <button class="menu-btn" data-tab="student-details">👤 My Details</button>
+                        <button class="menu-btn" data-tab="student-attendance">📅 Attendance</button>
+                    </nav>
+                </aside>
+                <main class="main-content">
+                    <!-- Overview Tab -->
+                    <div id="student-overview-tab" class="tab-content active">
+                        <div class="tab-header">
+                            <h2>Overview</h2>
+                        </div>
+                        <div class="stats-grid" id="student-stats-grid">
+                            <!-- Stats will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- My Details Tab -->
+                    <div id="student-details-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>My Details</h2>
+                        </div>
+                        <div class="student-details" id="student-details">
+                            <!-- Student details will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Attendance Tab -->
+                    <div id="student-attendance-tab" class="tab-content">
+                        <div class="tab-header">
+                            <h2>My Attendance</h2>
+                        </div>
+                        <div class="attendance-display" id="student-attendance-display">
+                            <!-- Attendance will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/users.js"></script>
+    <script src="js/lists.js"></script>
+    <script src="js/leads.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/counselor-dashboard.js"></script>
+    <script src="js/trainer-dashboard.js"></script>
+    <script src="js/student-dashboard.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

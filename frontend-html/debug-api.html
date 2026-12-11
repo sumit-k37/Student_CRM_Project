@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudentCRM - API Debug Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .header {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+
+        .panel {
+            padding: 30px;
+            border-right: 1px solid #e0e0e0;
+        }
+
+        .panel:last-child {
+            border-right: none;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .panel {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+            }
+            .panel:last-child {
+                border-bottom: none;
+            }
+        }
+
+        .panel h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+
+        .test-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f5f7fa;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+
+        .test-group h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin: 5px 5px 5px 0;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .output {
+            grid-column: 1 / -1;
+            padding: 30px;
+            background: #f5f7fa;
+            border-top: 1px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .output h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .log-entry {
+            padding: 8px 12px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 3px;
+            border-left: 3px solid #667eea;
+            font-size: 12px;
+            word-break: break-all;
+        }
+
+        .log-entry.success {
+            border-left-color: #28a745;
+            background: #f0f8f0;
+        }
+
+        .log-entry.error {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+
+        .log-entry.info {
+            border-left-color: #17a2b8;
+            background: #f0f8ff;
+        }
+
+        .clear-btn {
+            background: #dc3545;
+            margin-bottom: 10px;
+        }
+
+        .clear-btn:hover {
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4);
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.success {
+            background: #28a745;
+        }
+
+        .status-indicator.error {
+            background: #dc3545;
+        }
+
+        .status-indicator.pending {
+            background: #ffc107;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .status-badge.running {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .status-badge.success {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-badge.error {
+            background: #dc3545;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 StudentCRM API Debug Tool</h1>
+            <p>Test backend endpoints and diagnose issues</p>
+        </div>
+
+        <div class="panel">
+            <h2>Backend Status</h2>
+            <div class="test-group">
+                <h3>Health Check</h3>
+                <button onclick="checkBackendHealth()">Check Backend Status</button>
+                <div id="health-status" style="margin-top: 10px;"></div>
+            </div>
+
+            <h2>Lead Operations</h2>
+            <div class="test-group">
+                <h3>GET All Leads</h3>
+                <button onclick="testGetAllLeads()">Fetch All Leads</button>
+            </div>
+
+            <div class="test-group">
+                <h3>POST Add Lead</h3>
+                <textarea id="lead-data" placeholder='{"studentName":"John","phone":"9876543210","email":"john@example.com","course":"BCA","source":"Meta"}'></textarea>
+                <button onclick="testAddLead()">Add Lead</button>
+            </div>
+
+            <div class="test-group">
+                <h3>GET Counselor Leads</h3>
+                <input type="text" id="counselor-username" placeholder="Enter counselor username (e.g., Shivam)">
+                <button onclick="testGetCounselorLeads()">Get Counselor Leads</button>
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Database Status</h2>
+            <div class="test-group">
+                <h3>Connection Test</h3>
+                <button onclick="checkDatabaseConnection()">Test Database Connection</button>
+                <div id="db-status" style="margin-top: 10px;"></div>
+            </div>
+
+            <h2>User Operations</h2>
+            <div class="test-group">
+                <h3>GET All Users</h3>
+                <button onclick="testGetAllUsers()">Fetch All Users</button>
+            </div>
+
+            <div class="test-group">
+                <h3>POST Add User</h3>
+                <textarea id="user-data" placeholder='{"name":"New User","email":"user@example.com","username":"user123","password":"pass123","role":"counselor"}'></textarea>
+                <button onclick="testAddUser()">Add User</button>
+            </div>
+
+            <h2>Counselor Operations</h2>
+            <div class="test-group">
+                <h3>GET Stats</h3>
+                <input type="text" id="stats-username" placeholder="Enter counselor username">
+                <button onclick="testGetCounselorStats()">Get Counselor Stats</button>
+            </div>
+        </div>
+
+        <div class="output">
+            <button class="clear-btn" onclick="clearLogs()">Clear Logs</button>
+            <h2>API Response Log</h2>
+            <div id="log-output"></div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080';
+        const logs = [];
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const entry = {
+                message: `[${timestamp}] ${message}`,
+                type: type
+            };
+            logs.unshift(entry);
+            renderLogs();
+            console.log(message);
+        }
+
+        function renderLogs() {
+            const logOutput = document.getElementById('log-output');
+            logOutput.innerHTML = logs.map(entry => 
+                `<div class="log-entry ${entry.type}">${entry.message}</div>`
+            ).join('');
+        }
+
+        function clearLogs() {
+            logs.length = 0;
+            renderLogs();
+        }
+
+        async function apiCall(endpoint, method = 'GET', body = null) {
+            try {
+                const url = `${API_BASE_URL}${endpoint}`;
+                log(`[REQUEST] ${method} ${endpoint}`, 'info');
+                
+                if (body) {
+                    log(`[BODY] ${JSON.stringify(body)}`, 'info');
+                }
+
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(url, options);
+                const text = await response.text();
+                
+                log(`[RESPONSE] Status: ${response.status}`, response.ok ? 'success' : 'error');
+                
+                try {
+                    const data = text ? JSON.parse(text) : {};
+                    log(`[DATA] ${JSON.stringify(data, null, 2)}`, response.ok ? 'success' : 'error');
+                    return { ok: response.ok, data, status: response.status };
+                } catch (e) {
+                    log(`[RAW RESPONSE] ${text}`, response.ok ? 'success' : 'error');
+                    return { ok: response.ok, data: { raw: text }, status: response.status };
+                }
+            } catch (error) {
+                log(`[ERROR] ${error.message}`, 'error');
+                return { ok: false, data: { error: error.message }, status: 0 };
+            }
+        }
+
+        async function checkBackendHealth() {
+            log('=== CHECKING BACKEND HEALTH ===', 'info');
+            const result = await apiCall('/api/users', 'GET');
+            if (result.ok) {
+                log('✓ Backend is running and responding!', 'success');
+            } else {
+                log('✗ Backend is NOT responding or not running on port 8080', 'error');
+            }
+        }
+
+        async function checkDatabaseConnection() {
+            log('=== CHECKING DATABASE CONNECTION ===', 'info');
+            const result = await apiCall('/api/users', 'GET');
+            if (result.ok) {
+                log('✓ Database connection is working!', 'success');
+            } else {
+                log('✗ Database connection failed', 'error');
+            }
+        }
+
+        async function testGetAllLeads() {
+            log('=== GETTING ALL LEADS ===', 'info');
+            await apiCall('/api/leads', 'GET');
+        }
+
+        async function testAddLead() {
+            log('=== ADDING NEW LEAD ===', 'info');
+            const leadDataText = document.getElementById('lead-data').value;
+            if (!leadDataText.trim()) {
+                log('Error: Please enter lead data', 'error');
+                return;
+            }
+            try {
+                const leadData = JSON.parse(leadDataText);
+                await apiCall('/api/leads', 'POST', leadData);
+            } catch (e) {
+                log(`Error: Invalid JSON - ${e.message}`, 'error');
+            }
+        }
+
+        async function testGetCounselorLeads() {
+            log('=== GETTING COUNSELOR LEADS ===', 'info');
+            const username = document.getElementById('counselor-username').value;
+            if (!username.trim()) {
+                log('Error: Please enter a counselor username', 'error');
+                return;
+            }
+            await apiCall(`/api/counselor/leads?username=${username}`, 'GET');
+        }
+
+        async function testGetAllUsers() {
+            log('=== GETTING ALL USERS ===', 'info');
+            await apiCall('/api/users', 'GET');
+        }
+
+        async function testAddUser() {
+            log('=== ADDING NEW USER ===', 'info');
+            const userDataText = document.getElementById('user-data').value;
+            if (!userDataText.trim()) {
+                log('Error: Please enter user data', 'error');
+                return;
+            }
+            try {
+                const userData = JSON.parse(userDataText);
+                await apiCall('/api/users', 'POST', userData);
+            } catch (e) {
+                log(`Error: Invalid JSON - ${e.message}`, 'error');
+            }
+        }
+
+        async function testGetCounselorStats() {
+            log('=== GETTING COUNSELOR STATS ===', 'info');
+            const username = document.getElementById('stats-username').value;
+            if (!username.trim()) {
+                log('Error: Please enter a counselor username', 'error');
+                return;
+            }
+            await apiCall(`/api/counselor/stats?username=${username}`, 'GET');
+        }
+
+        // Auto-check backend on load
+        window.addEventListener('load', () => {
+            log('Debug tool loaded. Click "Check Backend Status" to start.', 'info');
+        });
+    </script>
+</body>
+</html>
